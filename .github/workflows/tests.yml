@@ -1,0 +1,45 @@
+name: Run Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v3
+
+      # --------------------------
+      # BACKEND (.NET)
+      # --------------------------
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v3
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Rodar testes backend
+        run: dotnet test
+        working-directory: backend-tests
+
+      # --------------------------
+      # FRONTEND TESTS (Playwright)
+      # --------------------------
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Instalar dependências E2E
+        run: npm install
+        working-directory: frontend-tests
+
+      - name: Instalar Playwright
+        run: npx playwright install --with-deps
+        working-directory: frontend-tests
+
+      - name: Rodar testes E2E
+        run: npx playwright test
+        working-directory: frontend-tests
