@@ -20,9 +20,13 @@ jobs:
         with:
           dotnet-version: '8.0.x'
 
-      - name: Rodar testes backend
+      - name: Rodar testes unitários
         run: dotnet test
-        working-directory: backend-tests
+        working-directory: backend-tests/unit/MinhasFinancas.UnitTests
+
+      - name: Rodar testes de integração
+        run: dotnet test
+        working-directory: backend-tests/integration/MinhasFinancas.IntegrationTests
 
       # --------------------------
       # FRONTEND TESTS (Playwright)
